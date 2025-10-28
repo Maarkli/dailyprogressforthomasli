@@ -1,0 +1,1806 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黎小波每天进步一点点</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2',
+                        secondary: '#FF6B6B',
+                        accent: '#FFD166',
+                        success: '#06D6A0',
+                        info: '#118AB2',
+                        warning: '#FFD166',
+                        danger: '#EF476F',
+                        light: '#F8F9FA',
+                        dark: '#212529',
+                        'primary-light': '#7CB9E8',
+                        'secondary-light': '#FF9E9E',
+                        'accent-light': '#FFE699',
+                    },
+                    fontFamily: {
+                        sans: ['Microsoft YaHei', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-light transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white font-bold py-2 px-4 rounded-lg hover:bg-secondary-light transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-opacity-50;
+            }
+            .btn-accent {
+                @apply bg-accent text-dark font-bold py-2 px-4 rounded-lg hover:bg-accent-light transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50;
+            }
+            .input-field {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+            }
+            .label-field {
+                @apply block text-gray-700 font-bold mb-2;
+            }
+            .card {
+                @apply bg-white rounded-xl shadow-lg p-6;
+            }
+            .badge {
+                @apply inline-block px-2 py-1 text-xs font-semibold rounded-full;
+            }
+            .badge-primary {
+                @apply bg-primary text-white;
+            }
+            .badge-secondary {
+                @apply bg-secondary text-white;
+            }
+            .badge-accent {
+                @apply bg-accent text-dark;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- 顶部背景图 -->
+    <div class="relative w-full h-48 overflow-hidden">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/36516a5e66af4cf0a65c6a80423499d3~tplv-a9rns2rl98-image.image?rcl=20251028092623043184EC0CC26CD78458&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1764206801&amp;x-signature=1LnKO%2F5DprXZ11w0TdT8OdOfAXk%3D" alt="背景" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-800 opacity-70"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+            <h1 class="text-3xl font-bold text-shadow">黎小波每天进步一点点</h1>
+            <p class="text-lg opacity-90"> 成长记录系统</p>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container mx-auto px-4 py-6">
+        <!-- 星星展示区 -->
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center space-x-4">
+                <div class="bg-yellow-400 rounded-full p-3 shadow-lg animate-bounce-slow">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/2900043edd61436881e5948446179adb~tplv-a9rns2rl98-image.image?rcl=20251028092623043184EC0CC26CD78458&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1764206808&amp;x-signature=2xQ2SJhsMPYtbC6KmWuVwEZsLvA%3D" alt="星星" class="w-12 h-12 object-contain">
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">总星星</h2>
+                    <p class="text-3xl font-bold text-yellow-500 flex items-center" id="total-points">
+                        <i class="fa fa-star text-yellow-400 mr-2"></i>
+                        <span>0</span>
+                    </p>
+                </div>
+            </div>
+            <div>
+                <button id="add-points-btn" class="btn-accent flex items-center">
+                    <i class="fa fa-plus-circle mr-2"></i> 管理星星
+                </button>
+            </div>
+        </div>
+
+        <!-- 导航标签 -->
+        <div class="flex flex-wrap mb-6 gap-2">
+            <button class="nav-tab active px-6 py-3 rounded-lg font-bold bg-primary text-white" data-tab="homework">
+                <i class="fa fa-book mr-2"></i>作业管理
+            </button>
+            <button class="nav-tab px-6 py-3 rounded-lg font-bold bg-gray-200 text-gray-700 hover:bg-gray-300" data-tab="points">
+                <i class="fa fa-star mr-2"></i>星星系统
+            </button>
+            <button class="nav-tab px-6 py-3 rounded-lg font-bold bg-gray-200 text-gray-700 hover:bg-gray-300" data-tab="grades">
+                <i class="fa fa-line-chart mr-2"></i>成绩管理
+            </button>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="tab-content">
+            <!-- 作业管理 -->
+            <div id="homework-content" class="tab-pane active">
+                <!-- 作业分类标签 -->
+                <div class="flex flex-wrap mb-6 gap-2">
+                    <button class="homework-category active px-4 py-2 rounded-lg font-bold bg-blue-500 text-white" data-category="all">
+                        全部
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-red-500 text-white" data-category="语文">
+                        语文
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-green-500 text-white" data-category="数学">
+                        数学
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-purple-500 text-white" data-category="英语">
+                        英语
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-yellow-500 text-white" data-category="创新">
+                        创新
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-indigo-500 text-white" data-category="实践">
+                        实践
+                    </button>
+                    <button class="homework-category px-4 py-2 rounded-lg font-bold bg-gray-500 text-white" data-category="其他">
+                        其他
+                    </button>
+                </div>
+
+                <!-- 添加作业按钮 -->
+                <div class="mb-6 text-right">
+                    <button id="add-homework-btn" class="btn-primary">
+                        <i class="fa fa-plus mr-2"></i> 添加作业
+                    </button>
+                </div>
+
+                <!-- 作业列表 -->
+                <div id="homework-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 作业卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <!-- 星星系统 -->
+            <div id="points-content" class="tab-pane hidden">
+                <!-- 星星规则配置 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- 奖励规则 -->
+                    <div class="card card-hover bg-gradient-to-br from-blue-50 to-white">
+                        <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fa fa-trophy mr-2"></i> 奖励规则
+                        </h3>
+                        <div id="add-rules-list" class="space-y-4 mb-4">
+                            <!-- 奖励规则将通过JavaScript动态生成 -->
+                        </div>
+                        <button id="add-add-rule-btn" class="btn-primary w-full">
+                            <i class="fa fa-plus mr-2"></i> 添加奖励
+                        </button>
+                    </div>
+
+                    <!-- 约束规则 -->
+                    <div class="card card-hover bg-gradient-to-br from-red-50 to-white">
+                        <h3 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                            <i class="fa fa-exclamation-triangle mr-2"></i> 约束规则
+                        </h3>
+                        <div id="deduct-rules-list" class="space-y-4 mb-4">
+                            <!-- 约束规则将通过JavaScript动态生成 -->
+                        </div>
+                        <button id="add-deduct-rule-btn" class="btn-secondary w-full">
+                            <i class="fa fa-plus mr-2"></i> 添加约束
+                        </button>
+                    </div>
+
+                    <!-- 激励规则 -->
+                    <div class="card card-hover bg-gradient-to-br from-yellow-50 to-white">
+                        <h3 class="text-xl font-bold text-accent mb-4 flex items-center">
+                            <i class="fa fa-gift mr-2"></i> 激励规则
+                        </h3>
+                        <div id="exchange-rules-list" class="space-y-4 mb-4">
+                            <!-- 激励规则将通过JavaScript动态生成 -->
+                        </div>
+                        <button id="add-exchange-rule-btn" class="btn-accent w-full">
+                            <i class="fa fa-plus mr-2"></i> 添加激励
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 星星记录 -->
+                <div class="card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-history mr-2"></i> 星星记录
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">日期</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">类型</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">描述</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">星星变化</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="points-record">
+                                <!-- 星星记录将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成绩管理 -->
+            <div id="grades-content" class="tab-pane hidden">
+                <!-- 添加成绩按钮 -->
+                <div class="mb-6 text-right">
+                    <button id="add-grade-btn" class="btn-primary">
+                        <i class="fa fa-plus mr-2"></i> 添加成绩
+                    </button>
+                </div>
+
+                <!-- 成绩图表 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- 分数趋势图 -->
+                    <div class="card">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">分数趋势图</h3>
+                        <div class="h-80">
+                            <canvas id="scores-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 等级趋势图 -->
+                    <div class="card">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">等级趋势图</h3>
+                        <div class="h-80">
+                            <canvas id="levels-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成绩列表 -->
+                <div class="card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">成绩记录</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">日期</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">科目</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">分数</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">评价</th>
+                                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-record">
+                                <!-- 成绩记录将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <!-- 添加作业模态框 -->
+    <div id="add-homework-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">添加作业</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="add-homework-form">
+                <div class="mb-4">
+                    <label class="label-field" for="homework-title">作业标题</label>
+                    <input type="text" id="homework-title" class="input-field" required="">
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="homework-category">作业分类</label>
+                    <select id="homework-category" class="input-field" required="">
+                        <option value="语文">语文</option>
+                        <option value="数学">数学</option>
+                        <option value="英语">英语</option>
+                        <option value="创新">创新</option>
+                        <option value="实践">实践</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="homework-description">作业要求</label>
+                    <textarea id="homework-description" class="input-field" rows="3" required=""></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="homework-due-date">截止日期</label>
+                    <input type="datetime-local" id="homework-due-date" class="input-field" required="">
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="homework-suggested-time">建议完成时间（分钟）</label>
+                    <input type="number" id="homework-suggested-time" class="input-field" min="5" required="">
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" class="close-modal btn-secondary mr-2">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 管理星星模态框 -->
+    <div id="add-points-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">管理星星</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="add-points-form">
+                <div class="mb-4">
+                    <label class="label-field" for="points-type">类型</label>
+                    <select id="points-type" class="input-field" required="">
+                        <option value="add">奖励星星</option>
+                        <option value="deduct">扣除星星</option>
+                        <option value="exchange">兑换奖励</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="points-amount">星星数量</label>
+                    <div class="flex items-center">
+                        <input type="number" id="points-amount" class="input-field" min="1" required="">
+                        <span class="ml-2 text-yellow-500"><i class="fa fa-star"></i></span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="points-description">描述</label>
+                    <textarea id="points-description" class="input-field" rows="3" required=""></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" class="close-modal btn-secondary mr-2">取消</button>
+                    <button type="submit" class="btn-primary">确认</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加星星规则模态框 -->
+    <div id="add-rule-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800" id="rule-modal-title">添加规则</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="add-rule-form">
+                <input type="hidden" id="rule-type" value="add">
+                <div class="mb-4">
+                    <label class="label-field" for="rule-name">规则名称</label>
+                    <input type="text" id="rule-name" class="input-field" required="">
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="rule-points">星星数量</label>
+                    <div class="flex items-center">
+                        <input type="number" id="rule-points" class="input-field" min="1" required="">
+                        <span class="ml-2 text-yellow-500"><i class="fa fa-star"></i></span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="rule-description">规则描述</label>
+                    <textarea id="rule-description" class="input-field" rows="3" required=""></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" class="close-modal btn-secondary mr-2">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加成绩模态框 -->
+    <div id="add-grade-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">添加成绩</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="add-grade-form">
+                <div class="mb-4">
+                    <label class="label-field" for="grade-subject">科目</label>
+                    <select id="grade-subject" class="input-field" required="">
+                        <option value="语文">语文</option>
+                        <option value="数学">数学</option>
+                        <option value="英语">英语</option>
+                        <option value="创新">创新</option>
+                        <option value="实践">实践</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="grade-date">考试日期</label>
+                    <input type="date" id="grade-date" class="input-field" required="">
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="grade-score">分数</label>
+                    <input type="number" id="grade-score" class="input-field" min="0" max="100" required="">
+                </div>
+                <div class="mb-4">
+                    <label class="label-field" for="grade-comment">评价</label>
+                    <textarea id="grade-comment" class="input-field" rows="3"></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" class="close-modal btn-secondary mr-2">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 作业计时模态框 -->
+    <div id="timer-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800" id="timer-title">作业计时</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="text-center py-8">
+                <div id="timer-display" class="text-6xl font-bold text-primary mb-6">00:00:00</div>
+                <div class="flex justify-center space-x-4">
+                    <button id="start-timer" class="btn-primary">
+                        <i class="fa fa-play mr-2"></i> 开始
+                    </button>
+                    <button id="pause-timer" class="btn-secondary" disabled="">
+                        <i class="fa fa-pause mr-2"></i> 暂停
+                    </button>
+                    <button id="reset-timer" class="btn-accent" disabled="">
+                        <i class="fa fa-refresh mr-2"></i> 重置
+                    </button>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <button id="complete-homework" class="btn-success w-full">
+                    <i class="fa fa-check mr-2"></i> 完成作业
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 数据存储
+        let homeworkList = JSON.parse(localStorage.getItem('homeworkList')) || [];
+        let starRules = JSON.parse(localStorage.getItem('starRules')) || {
+            add: [
+                { id: 1, name: '考试90分以上', points: 3, description: '单科考试成绩在90分以上' },
+                { id: 2, name: '作业全对', points: 2, description: '作业全部正确完成' },
+                { id: 3, name: '课堂表现好', points: 1, description: '被老师表扬' }
+            ],
+            deduct: [
+                { id: 1, name: '考试60分以下', points: 2, description: '单科考试成绩在60分以下' },
+                { id: 2, name: '作业未完成', points: 1, description: '未按时完成作业' },
+                { id: 3, name: '课堂纪律差', points: 1, description: '被老师批评' }
+            ],
+            exchange: [
+                { id: 1, name: '看电视10分钟', points: 2, description: '兑换10分钟看电视时间' },
+                { id: 2, name: '玩游戏15分钟', points: 3, description: '兑换15分钟玩游戏时间' },
+                { id: 3, name: '额外玩耍时间', points: 5, description: '兑换30分钟额外玩耍时间' }
+            ]
+        };
+        let starRecord = JSON.parse(localStorage.getItem('starRecord')) || [];
+        let gradesList = JSON.parse(localStorage.getItem('gradesList')) || [];
+        let totalStars = JSON.parse(localStorage.getItem('totalStars')) || 0;
+
+        // 当前作业ID（用于计时）
+        let currentHomeworkId = null;
+        let timerInterval = null;
+        let timerSeconds = 0;
+
+        // DOM 加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 使用事件委托绑定所有删除按钮点击事件到更上层的元素
+            document.addEventListener('click', function(e) {
+                // 检查点击的元素是否是删除按钮或其内部元素
+                // 作业删除按钮
+                if (e.target.classList.contains('delete-homework-btn') || e.target.parentElement.classList.contains('delete-homework-btn')) {
+                    const button = e.target.classList.contains('delete-homework-btn') ? e.target : e.target.parentElement;
+                    const homeworkId = parseInt(button.getAttribute('data-id'));
+                    deleteHomework(homeworkId);
+                }
+                
+                // 星星规则删除按钮
+                if (e.target.classList.contains('delete-rule-btn') || e.target.parentElement.classList.contains('delete-rule-btn')) {
+                    const button = e.target.classList.contains('delete-rule-btn') ? e.target : e.target.parentElement;
+                    const type = button.getAttribute('data-type');
+                    const id = parseInt(button.getAttribute('data-id'));
+                    deleteRule(type, id);
+                }
+                
+                // 星星记录删除按钮
+                if (e.target.classList.contains('delete-record-btn') || e.target.parentElement.classList.contains('delete-record-btn')) {
+                    const button = e.target.classList.contains('delete-record-btn') ? e.target : e.target.parentElement;
+                    const recordId = parseInt(button.getAttribute('data-id'));
+                    deleteStarRecord(recordId);
+                }
+                
+                // 成绩记录删除按钮
+                if (e.target.classList.contains('delete-grade-btn') || e.target.parentElement.classList.contains('delete-grade-btn')) {
+                    const button = e.target.classList.contains('delete-grade-btn') ? e.target : e.target.parentElement;
+                    const gradeId = parseInt(button.getAttribute('data-id'));
+                    deleteGrade(gradeId);
+                }
+            });
+            
+            // 初始化界面
+            renderHomeworkList();
+            renderStarRules();
+            renderStarRecord();
+            renderGradesList();
+            renderGradesChart();
+            updateTotalStars();
+
+            // 导航标签切换
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有标签的活动状态
+                    document.querySelectorAll('.nav-tab').forEach(t => {
+                        t.classList.remove('active', 'bg-primary', 'text-white');
+                        t.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    
+                    // 添加当前标签的活动状态
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // 隐藏所有内容区域
+                    document.querySelectorAll('.tab-pane').forEach(pane => {
+                        pane.classList.add('hidden');
+                    });
+                    
+                    // 显示当前标签对应的内容区域
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-content`).classList.remove('hidden');
+                    
+                    // 如果切换到成绩管理标签，重新渲染图表
+                    if (tabId === 'grades') {
+                        renderGradesChart();
+                    }
+                });
+            });
+
+            // 作业分类标签切换
+            document.querySelectorAll('.homework-category').forEach(category => {
+                category.addEventListener('click', function() {
+                    // 移除所有分类标签的活动状态
+                    document.querySelectorAll('.homework-category').forEach(c => {
+                        c.classList.remove('active');
+                    });
+                    
+                    // 添加当前分类标签的活动状态
+                    this.classList.add('active');
+                    
+                    // 筛选作业列表
+                    const categoryId = this.getAttribute('data-category');
+                    filterHomeworkList(categoryId);
+                });
+            });
+
+            // 添加作业按钮点击事件
+            document.getElementById('add-homework-btn').addEventListener('click', function() {
+                document.getElementById('add-homework-modal').classList.remove('hidden');
+            });
+
+            // 添加星星按钮点击事件
+            document.getElementById('add-points-btn').addEventListener('click', function() {
+                document.getElementById('add-points-modal').classList.remove('hidden');
+            });
+
+            // 添加成绩按钮点击事件
+            document.getElementById('add-grade-btn').addEventListener('click', function() {
+                document.getElementById('add-grade-modal').classList.remove('hidden');
+            });
+
+            // 添加奖励规则按钮点击事件
+            document.getElementById('add-add-rule-btn').addEventListener('click', function() {
+                document.getElementById('rule-modal-title').textContent = '添加奖励规则';
+                document.getElementById('rule-type').value = 'add';
+                document.getElementById('add-rule-modal').classList.remove('hidden');
+            });
+
+            // 添加约束规则按钮点击事件
+            document.getElementById('add-deduct-rule-btn').addEventListener('click', function() {
+                document.getElementById('rule-modal-title').textContent = '添加约束规则';
+                document.getElementById('rule-type').value = 'deduct';
+                document.getElementById('add-rule-modal').classList.remove('hidden');
+            });
+
+            // 添加激励规则按钮点击事件
+            document.getElementById('add-exchange-rule-btn').addEventListener('click', function() {
+                document.getElementById('rule-modal-title').textContent = '添加激励规则';
+                document.getElementById('rule-type').value = 'exchange';
+                document.getElementById('add-rule-modal').classList.remove('hidden');
+            });
+
+            // 关闭模态框按钮点击事件
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.fixed.inset-0').forEach(modal => {
+                        modal.classList.add('hidden');
+                    });
+                    
+                    // 重置表单
+                    document.querySelectorAll('form').forEach(form => {
+                        form.reset();
+                    });
+                    
+                    // 停止计时器
+                    stopTimer();
+                });
+            });
+
+            // 添加作业表单提交事件
+            document.getElementById('add-homework-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('homework-title').value;
+                const category = document.getElementById('homework-category').value;
+                const description = document.getElementById('homework-description').value;
+                const dueDate = document.getElementById('homework-due-date').value;
+                const suggestedTime = document.getElementById('homework-suggested-time').value;
+                
+                const newHomework = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    description,
+                    dueDate,
+                    suggestedTime,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+                
+                homeworkList.push(newHomework);
+                saveHomeworkList();
+                renderHomeworkList();
+                
+                // 关闭模态框
+                document.getElementById('add-homework-modal').classList.add('hidden');
+                this.reset();
+            });
+
+            // 添加星星表单提交事件
+            document.getElementById('add-points-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const type = document.getElementById('points-type').value;
+                const amount = parseInt(document.getElementById('points-amount').value);
+                const description = document.getElementById('points-description').value;
+                
+                const starChange = type === 'add' ? amount : -amount;
+                
+                // 检查兑换星星是否足够
+                if (type === 'exchange' && totalStars < amount) {
+                    alert('星星不足，无法兑换！');
+                    return;
+                }
+                
+                // 添加星星记录
+                const newRecord = {
+                    id: Date.now(),
+                    type,
+                    amount,
+                    description,
+                    date: new Date().toISOString()
+                };
+                
+                starRecord.push(newRecord);
+                saveStarRecord();
+                
+                // 更新总星星
+                totalStars += starChange;
+                saveTotalStars();
+                updateTotalStars();
+                
+                // 重新渲染星星记录
+                renderStarRecord();
+                
+                // 关闭模态框
+                document.getElementById('add-points-modal').classList.add('hidden');
+                this.reset();
+            });
+
+            // 添加星星规则表单提交事件
+            document.getElementById('add-rule-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const type = document.getElementById('rule-type').value;
+                const name = document.getElementById('rule-name').value;
+                const points = parseInt(document.getElementById('rule-points').value);
+                const description = document.getElementById('rule-description').value;
+                
+                const newRule = {
+                    id: Date.now(),
+                    name,
+                    points,
+                    description
+                };
+                
+                starRules[type].push(newRule);
+                saveStarRules();
+                renderStarRules();
+                
+                // 关闭模态框
+                document.getElementById('add-rule-modal').classList.add('hidden');
+                this.reset();
+            });
+
+            // 添加成绩表单提交事件
+            document.getElementById('add-grade-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const subject = document.getElementById('grade-subject').value;
+                
+                const date = document.getElementById('grade-date').value;
+                const score = parseInt(document.getElementById('grade-score').value);
+                const comment = document.getElementById('grade-comment').value;
+                
+                const newGrade = {
+                    id: Date.now(),
+                    subject,
+                    date,
+                    score,
+                    comment,
+                    createdAt: new Date().toISOString()
+                };
+                
+                gradesList.push(newGrade);
+                saveGradesList();
+                renderGradesList();
+                renderGradesChart();
+                
+                // 关闭模态框
+                document.getElementById('add-grade-modal').classList.add('hidden');
+                this.reset();
+            });
+
+
+
+            // 计时器控制
+            document.getElementById('start-timer').addEventListener('click', startTimer);
+            document.getElementById('pause-timer').addEventListener('click', pauseTimer);
+            document.getElementById('reset-timer').addEventListener('click', resetTimer);
+            document.getElementById('complete-homework').addEventListener('click', completeHomework);
+        });
+
+        // 渲染作业列表
+        function renderHomeworkList() {
+            const homeworkListElement = document.getElementById('homework-list');
+            homeworkListElement.innerHTML = '';
+            
+            if (homeworkList.length === 0) {
+                homeworkListElement.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <div class="text-4xl mb-4 opacity-50">📚</div>
+                        <p class="text-xl text-gray-500">暂无作业，点击"添加作业"按钮添加新作业</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            homeworkList.forEach(homework => {
+                const categoryColors = {
+                    语文: 'bg-red-500',
+                    数学: 'bg-green-500',
+                    英语: 'bg-purple-500',
+                    创新: 'bg-yellow-500',
+                    实践: 'bg-indigo-500',
+                    其他: 'bg-gray-500'
+                };
+                
+                const categoryNames = {
+                    语文: '语文',
+                    数学: '数学',
+                    英语: '英语',
+                    创新: '创新',
+                    实践: '实践',
+                    其他: '其他'
+                };
+                
+                const dueDate = new Date(homework.dueDate);
+                const formattedDueDate = dueDate.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const isOverdue = !homework.completed && dueDate < new Date();
+                
+                const homeworkCard = document.createElement('div');
+                homeworkCard.className = `card card-hover ${homework.completed ? 'opacity-70' : ''}`;
+                homeworkCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="badge ${categoryColors[homework.category]}">${categoryNames[homework.category]}</span>
+                        <div class="flex space-x-2">
+                            <button class="start-timer-btn p-2 rounded-full bg-primary text-white hover:bg-primary-light" 
+                                    data-id="${homework.id}" ${homework.completed ? 'disabled' : ''}>
+                                <i class="fa fa-clock-o"></i>
+                            </button>
+                            <button class="delete-homework-btn p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300" 
+                                    data-id="${homework.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2 ${homework.completed ? 'line-through' : ''}">${homework.title}</h3>
+                    <p class="text-gray-600 mb-4">${homework.description}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                        <div>
+                            <i class="fa fa-calendar mr-1"></i> 截止: ${formattedDueDate}
+                        </div>
+                        <div>
+                            <i class="fa fa-clock-o mr-1"></i> 建议: ${homework.suggestedTime}分钟
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center">
+                            <input type="checkbox" class="complete-homework-checkbox w-5 h-5 text-primary" 
+                                   data-id="${homework.id}" ${homework.completed ? 'checked' : ''}>
+                            <label class="ml-2 text-gray-700">完成</label>
+                        </div>
+                        ${isOverdue ? '<span class="badge bg-red-500 text-white">已逾期</span>' : ''}
+                    </div>
+                `;
+                
+                homeworkListElement.appendChild(homeworkCard);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = homeworkCard.querySelector('.delete-homework-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        deleteHomework(homeworkId);
+                    });
+                }
+                
+                // 绑定完成复选框事件
+                const completeCheckbox = homeworkCard.querySelector('.complete-homework-checkbox');
+                if (completeCheckbox) {
+                    completeCheckbox.addEventListener('change', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        toggleHomeworkComplete(homeworkId);
+                    });
+                }
+                
+                // 绑定计时器按钮事件
+                const timerButton = homeworkCard.querySelector('.start-timer-btn');
+                if (timerButton) {
+                    timerButton.addEventListener('click', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        startHomeworkTimer(homeworkId);
+                    });
+                }
+            });
+        }
+
+        // 筛选作业列表
+        function filterHomeworkList(category) {
+            const homeworkListElement = document.getElementById('homework-list');
+            homeworkListElement.innerHTML = '';
+            
+            let filteredHomework = homeworkList;
+            if (category !== 'all') {
+                filteredHomework = homeworkList.filter(homework => homework.category === category);
+            }
+            
+            if (filteredHomework.length === 0) {
+                homeworkListElement.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <div class="text-4xl mb-4 opacity-50">📚</div>
+                        <p class="text-xl text-gray-500">暂无作业</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredHomework.forEach(homework => {
+                const categoryColors = {
+                    语文: 'bg-red-500',
+                    数学: 'bg-green-500',
+                    英语: 'bg-purple-500',
+                    创新: 'bg-yellow-500',
+                    实践: 'bg-indigo-500',
+                    其他: 'bg-gray-500'
+                };
+                
+                const categoryNames = {
+                    语文: '语文',
+                    数学: '数学',
+                    英语: '英语',
+                    创新: '创新',
+                    实践: '实践',
+                    其他: '其他'
+                };
+                
+                const dueDate = new Date(homework.dueDate);
+                const formattedDueDate = dueDate.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const isOverdue = !homework.completed && dueDate < new Date();
+                
+                const homeworkCard = document.createElement('div');
+                homeworkCard.className = `card card-hover ${homework.completed ? 'opacity-70' : ''}`;
+                homeworkCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="badge ${categoryColors[homework.category]}">${categoryNames[homework.category]}</span>
+                        <div class="flex space-x-2">
+                            <button class="start-timer-btn p-2 rounded-full bg-primary text-white hover:bg-primary-light" 
+                                    data-id="${homework.id}" ${homework.completed ? 'disabled' : ''}>
+                                <i class="fa fa-clock-o"></i>
+                            </button>
+                            <button class="delete-homework-btn p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300" 
+                                    data-id="${homework.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2 ${homework.completed ? 'line-through' : ''}">${homework.title}</h3>
+                    <p class="text-gray-600 mb-4">${homework.description}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                        <div>
+                            <i class="fa fa-calendar mr-1"></i> 截止: ${formattedDueDate}
+                        </div>
+                        <div>
+                            <i class="fa fa-clock-o mr-1"></i> 建议: ${homework.suggestedTime}分钟
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center">
+                            <input type="checkbox" class="complete-homework-checkbox w-5 h-5 text-primary" 
+                                   data-id="${homework.id}" ${homework.completed ? 'checked' : ''}>
+                            <label class="ml-2 text-gray-700">完成</label>
+                        </div>
+                        ${isOverdue ? '<span class="badge bg-red-500 text-white">已逾期</span>' : ''}
+                    </div>
+                `;
+                
+                homeworkListElement.appendChild(homeworkCard);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = homeworkCard.querySelector('.delete-homework-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        deleteHomework(homeworkId);
+                    });
+                }
+                
+                // 绑定完成复选框事件
+                const completeCheckbox = homeworkCard.querySelector('.complete-homework-checkbox');
+                if (completeCheckbox) {
+                    completeCheckbox.addEventListener('change', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        toggleHomeworkComplete(homeworkId);
+                    });
+                }
+                
+                // 绑定计时器按钮事件
+                const timerButton = homeworkCard.querySelector('.start-timer-btn');
+                if (timerButton) {
+                    timerButton.addEventListener('click', function() {
+                        const homeworkId = parseInt(this.getAttribute('data-id'));
+                        startHomeworkTimer(homeworkId);
+                    });
+                }
+            });
+        }
+
+        // 切换作业完成状态
+        function toggleHomeworkComplete(homeworkId) {
+            const homeworkIndex = homeworkList.findIndex(homework => homework.id === homeworkId);
+            if (homeworkIndex !== -1) {
+                homeworkList[homeworkIndex].completed = !homeworkList[homeworkIndex].completed;
+                saveHomeworkList();
+                renderHomeworkList();
+                
+                // 如果完成作业，增加星星
+                if (homeworkList[homeworkIndex].completed) {
+                    const pointsChange = 1; // 完成作业获得1星星
+                    totalStars += pointsChange;
+                    saveTotalStars();
+                    updateTotalStars();
+                    
+                    // 添加星星记录
+                    const newRecord = {
+                        id: Date.now(),
+                        type: 'add',
+                        amount: pointsChange,
+                        description: `完成作业: ${homeworkList[homeworkIndex].title}`,
+                        date: new Date().toISOString()
+                    };
+                    
+                    starRecord.push(newRecord);
+                    saveStarRecord();
+                    renderStarRecord();
+                }
+            }
+        }
+
+        // 开始作业计时器
+        function startHomeworkTimer(homeworkId) {
+            const homeworkIndex = homeworkList.findIndex(homework => homework.id === homeworkId);
+            if (homeworkIndex !== -1 && !homeworkList[homeworkIndex].completed) {
+                currentHomeworkId = homeworkId;
+                timerSeconds = 0;
+                
+                // 设置计时器标题
+                document.getElementById('timer-title').textContent = `作业计时: ${homeworkList[homeworkIndex].title}`;
+                
+                // 重置计时器显示
+                updateTimerDisplay();
+                
+                // 显示计时器模态框
+                document.getElementById('timer-modal').classList.remove('hidden');
+                
+                // 重置按钮状态
+                document.getElementById('start-timer').disabled = true;
+                document.getElementById('pause-timer').disabled = false;
+                document.getElementById('reset-timer').disabled = false;
+                
+                // 开始计时
+                startTimer();
+            }
+        }
+
+        // 开始计时器
+        function startTimer() {
+            if (!timerInterval) {
+                timerInterval = setInterval(function() {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+                
+                document.getElementById('start-timer').disabled = true;
+                document.getElementById('pause-timer').disabled = false;
+            }
+        }
+
+        // 暂停计时器
+        function pauseTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                
+                document.getElementById('start-timer').disabled = false;
+                document.getElementById('pause-timer').disabled = true;
+            }
+        }
+
+        // 重置计时器
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 0;
+            updateTimerDisplay();
+            
+            document.getElementById('start-timer').disabled = false;
+            document.getElementById('pause-timer').disabled = true;
+            document.getElementById('reset-timer').disabled = true;
+        }
+
+        // 停止计时器
+        function stopTimer() {
+            pauseTimer();
+            currentHomeworkId = null;
+        }
+
+        // 更新计时器显示
+        function updateTimerDisplay() {
+            const hours = Math.floor(timerSeconds / 3600);
+            const minutes = Math.floor((timerSeconds % 3600) / 60);
+            const seconds = timerSeconds % 60;
+            
+            const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = formattedTime;
+        }
+
+        // 完成作业
+        function completeHomework() {
+            if (currentHomeworkId !== null) {
+                toggleHomeworkComplete(currentHomeworkId);
+                stopTimer();
+                document.getElementById('timer-modal').classList.add('hidden');
+            }
+        }
+
+        // 删除作业
+        function deleteHomework(homeworkId) {
+            if (confirm('确定要删除这个作业吗？')) {
+                homeworkList = homeworkList.filter(homework => homework.id !== homeworkId);
+                saveHomeworkList();
+                renderHomeworkList();
+            }
+        }
+
+        // 渲染星星规则
+        function renderStarRules() {
+            // 渲染奖励规则
+            const addRulesList = document.getElementById('add-rules-list');
+            addRulesList.innerHTML = '';
+            
+            starRules.add.forEach(rule => {
+                const ruleElement = document.createElement('div');
+                ruleElement.className = 'bg-blue-50 p-3 rounded-lg border border-blue-100';
+                ruleElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-blue-800 flex items-center">
+                            <i class="fa fa-star text-yellow-400 mr-2"></i>
+                            ${rule.name}
+                        </h4>
+                        <span class="badge badge-primary flex items-center">
+                            <i class="fa fa-plus mr-1"></i>
+                            ${rule.points}
+                            <i class="fa fa-star ml-1"></i>
+                        </span>
+                    </div>
+                    <p class="text-sm text-blue-700 mt-1">${rule.description}</p>
+                    <div class="flex justify-end mt-2">
+                        <button class="apply-rule-btn px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm flex items-center" 
+                                data-type="add" data-points="${rule.points}" data-description="${rule.description}">
+                            <i class="fa fa-check mr-1"></i> 应用
+                        </button>
+                        <button class="delete-rule-btn px-2 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm ml-2" 
+                                data-type="add" data-id="${rule.id}">
+                            <i class="fa fa-trash mr-1"></i> 删除
+                        </button>
+                    </div>
+                `;
+                addRulesList.appendChild(ruleElement);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = ruleElement.querySelector('.delete-rule-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const id = parseInt(this.getAttribute('data-id'));
+                        deleteRule(type, id);
+                    });
+                }
+                
+                // 直接绑定应用按钮事件
+                const applyButton = ruleElement.querySelector('.apply-rule-btn');
+                if (applyButton) {
+                    applyButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const points = parseInt(this.getAttribute('data-points'));
+                        const description = this.getAttribute('data-description');
+                        applyRule(type, points, description);
+                    });
+                }
+            });
+            
+            // 渲染约束规则
+            const deductRulesList = document.getElementById('deduct-rules-list');
+            deductRulesList.innerHTML = '';
+            
+            starRules.deduct.forEach(rule => {
+                const ruleElement = document.createElement('div');
+                ruleElement.className = 'bg-red-50 p-3 rounded-lg border border-red-100';
+                ruleElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-red-800 flex items-center">
+                            <i class="fa fa-exclamation-circle mr-2"></i>
+                            ${rule.name}
+                        </h4>
+                        <span class="badge badge-secondary flex items-center">
+                            <i class="fa fa-minus mr-1"></i>
+                            ${rule.points}
+                            <i class="fa fa-star ml-1"></i>
+                        </span>
+                    </div>
+                    <p class="text-sm text-red-700 mt-1">${rule.description}</p>
+                    <div class="flex justify-end mt-2">
+                        <button class="apply-rule-btn px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm flex items-center" 
+                                data-type="deduct" data-points="${rule.points}" data-description="${rule.description}">
+                            <i class="fa fa-check mr-1"></i> 应用
+                        </button>
+                        <button class="delete-rule-btn px-2 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm ml-2" 
+                                data-type="deduct" data-id="${rule.id}">
+                            <i class="fa fa-trash mr-1"></i> 删除
+                        </button>
+                    </div>
+                `;
+                deductRulesList.appendChild(ruleElement);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = ruleElement.querySelector('.delete-rule-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const id = parseInt(this.getAttribute('data-id'));
+                        deleteRule(type, id);
+                    });
+                }
+                
+                // 直接绑定应用按钮事件
+                const applyButton = ruleElement.querySelector('.apply-rule-btn');
+                if (applyButton) {
+                    applyButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const points = parseInt(this.getAttribute('data-points'));
+                        const description = this.getAttribute('data-description');
+                        applyRule(type, points, description);
+                    });
+                }
+            });
+            
+            // 渲染激励规则
+            const exchangeRulesList = document.getElementById('exchange-rules-list');
+            exchangeRulesList.innerHTML = '';
+            
+            starRules.exchange.forEach(rule => {
+                const ruleElement = document.createElement('div');
+                ruleElement.className = 'bg-yellow-50 p-3 rounded-lg border border-yellow-100';
+                ruleElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-yellow-800 flex items-center">
+                            <i class="fa fa-gift mr-2"></i>
+                            ${rule.name}
+                        </h4>
+                        <span class="badge badge-accent flex items-center">
+                            <i class="fa fa-exchange mr-1"></i>
+                            ${rule.points}
+                            <i class="fa fa-star ml-1"></i>
+                        </span>
+                    </div>
+                    <p class="text-sm text-yellow-700 mt-1">${rule.description}</p>
+                    <div class="flex justify-end mt-2">
+                        <button class="apply-rule-btn px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 text-sm flex items-center" 
+                                data-type="exchange" data-points="${rule.points}" data-description="${rule.description}">
+                            <i class="fa fa-check mr-1"></i> 应用
+                        </button>
+                        <button class="delete-rule-btn px-2 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm ml-2" 
+                                data-type="exchange" data-id="${rule.id}">
+                            <i class="fa fa-trash mr-1"></i> 删除
+                        </button>
+                    </div>
+                `;
+                exchangeRulesList.appendChild(ruleElement);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = ruleElement.querySelector('.delete-rule-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const id = parseInt(this.getAttribute('data-id'));
+                        deleteRule(type, id);
+                    });
+                }
+                
+                // 直接绑定应用按钮事件
+                const applyButton = ruleElement.querySelector('.apply-rule-btn');
+                if (applyButton) {
+                    applyButton.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
+                        const points = parseInt(this.getAttribute('data-points'));
+                        const description = this.getAttribute('data-description');
+                        applyRule(type, points, description);
+                    });
+                }
+            });
+        }
+
+        // 应用星星规则
+        function applyRule(type, points, description) {
+            const starChange = type === 'add' ? points : -points;
+            
+            // 检查兑换星星是否足够
+            if (type === 'exchange' && totalStars < points) {
+                alert('星星不足，无法兑换！');
+                return;
+            }
+            
+            // 添加星星记录
+            const newRecord = {
+                id: Date.now(),
+                type,
+                amount: points,
+                description,
+                date: new Date().toISOString()
+            };
+            
+            starRecord.push(newRecord);
+            saveStarRecord();
+            
+            // 更新总星星
+            totalStars += starChange;
+            saveTotalStars();
+            updateTotalStars();
+            
+            // 重新渲染星星记录
+            renderStarRecord();
+            
+            // 显示提示
+            alert(`成功${type === 'add' ? '奖励' : type === 'deduct' ? '扣除' : '兑换'} ${points} 星星！`);
+        }
+
+        // 删除星星规则
+        function deleteRule(type, id) {
+            if (confirm('确定要删除这个规则吗？')) {
+                starRules[type] = starRules[type].filter(rule => rule.id !== id);
+                saveStarRules();
+                renderStarRules();
+            }
+        }
+
+        // 渲染星星记录
+        function renderStarRecord() {
+            const pointsRecordElement = document.getElementById('points-record');
+            pointsRecordElement.innerHTML = '';
+            
+            if (starRecord.length === 0) {
+                pointsRecordElement.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-4 px-4 text-center text-gray-500">暂无星星记录</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // 按日期降序排序
+            const sortedRecord = [...starRecord].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedRecord.forEach(record => {
+                const date = new Date(record.date);
+                const formattedDate = date.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const typeNames = {
+                    add: '奖励星星',
+                    deduct: '扣除星星',
+                    exchange: '兑换奖励'
+                };
+                
+                const typeColors = {
+                    add: 'text-green-600',
+                    deduct: 'text-red-600',
+                    exchange: 'text-yellow-600'
+                };
+                
+                const starChange = record.type === 'add' ? `+${record.amount}` : `-${record.amount}`;
+                
+                const recordRow = document.createElement('tr');
+                recordRow.innerHTML = `
+                    <td class="py-2 px-4 border-b border-gray-200">${formattedDate}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">${typeNames[record.type]}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">${record.description}</td>
+                    <td class="py-2 px-4 border-b border-gray-200 ${typeColors[record.type]} font-bold flex items-center">
+                        ${starChange}
+                        <i class="fa fa-star text-yellow-400 ml-1"></i>
+                    </td>
+                    <td class="py-2 px-4 border-b border-gray-200">
+                        <button class="delete-record-btn px-2 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm flex items-center" 
+                                data-id="${record.id}">
+                            <i class="fa fa-trash mr-1"></i> 删除
+                        </button>
+                    </td>
+                `;
+                
+                pointsRecordElement.appendChild(recordRow);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = recordRow.querySelector('.delete-record-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const recordId = parseInt(this.getAttribute('data-id'));
+                        deleteStarRecord(recordId);
+                    });
+                }
+            });
+        }
+
+        // 删除星星记录
+        function deleteStarRecord(recordId) {
+            if (confirm('确定要删除这条星星记录吗？')) {
+                const recordIndex = starRecord.findIndex(record => record.id === recordId);
+                if (recordIndex !== -1) {
+                    const record = starRecord[recordIndex];
+                    
+                    // 恢复星星
+                    const starChange = record.type === 'add' ? -record.amount : record.amount;
+                    totalStars += starChange;
+                    saveTotalStars();
+                    updateTotalStars();
+                    
+                    // 删除记录
+                    starRecord.splice(recordIndex, 1);
+                    saveStarRecord();
+                    renderStarRecord();
+                }
+            }
+        }
+
+        // 渲染成绩列表
+        function renderGradesList() {
+            const gradesRecordElement = document.getElementById('grades-record');
+            gradesRecordElement.innerHTML = '';
+            
+            if (gradesList.length === 0) {
+                gradesRecordElement.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-4 px-4 text-center text-gray-500">暂无成绩记录</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // 按日期降序排序
+            const sortedGrades = [...gradesList].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedGrades.forEach(grade => {
+                const date = new Date(grade.date);
+                const formattedDate = date.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+                
+                let scoreClass = 'text-gray-800';
+                if (grade.score >= 90) {
+                    scoreClass = 'text-green-600';
+                } else if (grade.score >= 80) {
+                    scoreClass = 'text-blue-600';
+                } else if (grade.score >= 60) {
+                    scoreClass = 'text-yellow-600';
+                } else {
+                    scoreClass = 'text-red-600';
+                }
+                
+                const gradeRow = document.createElement('tr');
+                gradeRow.innerHTML = `
+                    <td class="py-2 px-4 border-b border-gray-200">${formattedDate}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">${grade.subject}</td>
+                    <td class="py-2 px-4 border-b border-gray-200 ${scoreClass} font-bold">${grade.score}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">${grade.comment || '-'}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">
+                        <button class="delete-grade-btn px-2 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm" 
+                                data-id="${grade.id}">
+                            删除
+                        </button>
+                    </td>
+                `;
+                
+                gradesRecordElement.appendChild(gradeRow);
+                
+                // 直接绑定删除按钮事件
+                const deleteButton = gradeRow.querySelector('.delete-grade-btn');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', function() {
+                        const gradeId = parseInt(this.getAttribute('data-id'));
+                        deleteGrade(gradeId);
+                    });
+                }
+            });
+        }
+
+        // 删除成绩记录
+        function deleteGrade(gradeId) {
+            if (confirm('确定要删除这条成绩记录吗？')) {
+                gradesList = gradesList.filter(grade => grade.id !== gradeId);
+                saveGradesList();
+                renderGradesList();
+                renderGradesChart();
+            }
+        }
+
+        // 根据分数获取等级
+        function getGradeLevel(score) {
+            if (score >= 95) return 'A++';
+            if (score >= 90) return 'A+';
+            if (score >= 85) return 'A';
+            if (score >= 80) return 'A-';
+            if (score >= 75) return 'B+';
+            if (score >= 70) return 'B';
+            if (score >= 65) return 'B-';
+            if (score >= 60) return 'C+';
+            return 'C';
+        }
+        
+        // 渲染成绩图表
+        function renderGradesChart() {
+            // 渲染分数趋势图
+            renderScoresChart();
+            
+            // 渲染等级趋势图
+            renderLevelsChart();
+        }
+        
+        // 渲染分数趋势图
+        function renderScoresChart() {
+            const ctx = document.getElementById('scores-chart').getContext('2d');
+            
+            // 销毁旧图表
+            if (window.scoresChart) {
+                window.scoresChart.destroy();
+            }
+            
+            // 按科目分组成绩
+            const subjects = [...new Set(gradesList.map(grade => grade.subject))];
+            
+            // 准备图表数据 - 分数维度
+            const scoreDatasets = subjects.map((subject, index) => {
+                const subjectGrades = gradesList
+                    .filter(grade => grade.subject === subject)
+                    .sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                const colors = [
+                    { borderColor: 'rgb(255, 99, 132)', backgroundColor: 'rgba(255, 99, 132, 0.2)' },
+                    { borderColor: 'rgb(54, 162, 235)', backgroundColor: 'rgba(54, 162, 235, 0.2)' },
+                    { borderColor: 'rgb(255, 206, 86)', backgroundColor: 'rgba(255, 206, 86, 0.2)' },
+                    { borderColor: 'rgb(75, 192, 192)', backgroundColor: 'rgba(75, 192, 192, 0.2)' },
+                    { borderColor: 'rgb(153, 102, 255)', backgroundColor: 'rgba(153, 102, 255, 0.2)' },
+                    { borderColor: 'rgb(255, 159, 64)', backgroundColor: 'rgba(255, 159, 64, 0.2)' }
+                ];
+                
+                return {
+                    label: subject,
+                    data: subjectGrades.map(grade => grade.score),
+                    borderColor: colors[index % colors.length].borderColor,
+                    backgroundColor: colors[index % colors.length].backgroundColor,
+                    tension: 0.1
+                };
+            });
+            
+            // 获取所有日期并去重排序
+            const allDates = [...new Set(gradesList.map(grade => grade.date))].sort();
+            
+            // 格式化日期
+            const formattedDates = allDates.map(date => {
+                const d = new Date(date);
+                return d.toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' });
+            });
+            
+            // 创建图表
+            window.scoresChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: formattedDates,
+                    datasets: scoreDatasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '分数'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '日期'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '分数趋势图'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        // 渲染等级趋势图
+        function renderLevelsChart() {
+            const ctx = document.getElementById('levels-chart').getContext('2d');
+            
+            // 销毁旧图表
+            if (window.levelsChart) {
+                window.levelsChart.destroy();
+            }
+            
+            // 按科目分组成绩
+            const subjects = [...new Set(gradesList.map(grade => grade.subject))];
+            
+            // 准备图表数据 - 等级维度
+            const levelDatasets = subjects.map((subject, index) => {
+                const subjectGrades = gradesList
+                    .filter(grade => grade.subject === subject)
+                    .sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                // 等级映射为数值，便于图表显示
+                const levelValues = {
+                    'A++': 97.5,
+                    'A+': 92.5,
+                    'A': 87.5,
+                    'A-': 82.5,
+                    'B+': 77.5,
+                    'B': 72.5,
+                    'B-': 67.5,
+                    'C+': 62.5,
+                    'C': 50
+                };
+                
+                const colors = [
+                    { borderColor: 'rgb(255, 99, 132)', backgroundColor: 'rgba(255, 99, 132, 0.8)' },
+                    { borderColor: 'rgb(54, 162, 235)', backgroundColor: 'rgba(54, 162, 235, 0.8)' },
+                    { borderColor: 'rgb(255, 206, 86)', backgroundColor: 'rgba(255, 206, 86, 0.8)' },
+                    { borderColor: 'rgb(75, 192, 192)', backgroundColor: 'rgba(75, 192, 192, 0.8)' },
+                    { borderColor: 'rgb(153, 102, 255)', backgroundColor: 'rgba(153, 102, 255, 0.8)' },
+                    { borderColor: 'rgb(255, 159, 64)', backgroundColor: 'rgba(255, 159, 64, 0.8)' }
+                ];
+                
+                return {
+                    label: subject,
+                    data: subjectGrades.map(grade => levelValues[getGradeLevel(grade.score)]),
+                    borderColor: colors[index % colors.length].borderColor,
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    tension: 0.1,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                };
+            });
+            
+            // 获取所有日期并去重排序
+            const allDates = [...new Set(gradesList.map(grade => grade.date))].sort();
+            
+            // 格式化日期
+            const formattedDates = allDates.map(date => {
+                const d = new Date(date);
+                return d.toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' });
+            });
+            
+            // 创建图表
+            window.levelsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: formattedDates,
+                    datasets: levelDatasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '等级'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    if (value === 97.5) return 'A++';
+                                    if (value === 92.5) return 'A+';
+                                    if (value === 87.5) return 'A';
+                                    if (value === 82.5) return 'A-';
+                                    if (value === 77.5) return 'B+';
+                                    if (value === 72.5) return 'B';
+                                    if (value === 67.5) return 'B-';
+                                    if (value === 62.5) return 'C+';
+                                    if (value === 50) return 'C';
+                                    return '';
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '日期'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '等级趋势图'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.parsed.y;
+                                    
+                                    // 显示等级而不是数值
+                                    for (const [level, levelValue] of Object.entries({
+                                        'A++': 97.5,
+                                        'A+': 92.5,
+                                        'A': 87.5,
+                                        'A-': 82.5,
+                                        'B+': 77.5,
+                                        'B': 72.5,
+                                        'B-': 67.5,
+                                        'C+': 62.5,
+                                        'C': 50
+                                    })) {
+                                        if (value === levelValue) {
+                                            return `${label}: ${level}`;
+                                        }
+                                    }
+                                    
+                                    return `${label}: ${value}`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // 更新总星星显示
+        function updateTotalStars() {
+            document.getElementById('total-points').innerHTML = `
+                <i class="fa fa-star text-yellow-400 mr-2"></i>
+                <span>${totalStars}</span>
+            `;
+        }
+
+        // 保存数据到本地存储
+        function saveHomeworkList() {
+            localStorage.setItem('homeworkList', JSON.stringify(homeworkList));
+        }
+
+        function saveStarRules() {
+            localStorage.setItem('starRules', JSON.stringify(starRules));
+        }
+
+        function saveStarRecord() {
+            localStorage.setItem('starRecord', JSON.stringify(starRecord));
+        }
+
+        function saveGradesList() {
+            localStorage.setItem('gradesList', JSON.stringify(gradesList));
+        }
+
+        function saveTotalStars() {
+            localStorage.setItem('totalStars', JSON.stringify(totalStars));
+        }
+    </script>
+
+
+</body></html>
